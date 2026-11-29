@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Anton; src: url("../../extension/fonts/anton.woff2"); }
+@font-face { font-family: Inter; src: url("../../extension/fonts/inter-500.woff2"); font-weight: 500; }
+@font-face { font-family: Inter; src: url("../../extension/fonts/inter-700.woff2"); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; height: 800px; background: #f4f2ec; font-family: Inter, sans-serif; color: #121117; overflow: hidden; position: relative; }
+.left { position: absolute; left: 80px; top: 86px; width: 760px; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.brand img { width: 64px; height: 64px; border-radius: 14px; }
+.brand span { font-family: Anton; font-size: 40px; text-transform: uppercase; }
+h1 { font-family: Anton; font-weight: 400; text-transform: uppercase; font-size: 116px; line-height: 0.95; margin-top: 44px; }
+h1 em { font-style: normal; color: #6d55ec; }
+p { font-size: 30px; color: #5b5a63; margin-top: 30px; line-height: 1.35; max-width: 700px; }
+.chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; max-width: 700px; }
+.chip { border: 3px solid #121117; border-radius: 16px; padding: 12px 20px; font-weight: 700; font-size: 24px; background: #fff; display: flex; align-items: center; gap: 12px; }
+.chip i { width: 16px; height: 16px; border-radius: 5px; border: 3px solid #121117; }
+.shot { position: absolute; left: 1120px; top: 70px; width: 400px; border: 3px solid #121117; border-radius: 26px; overflow: hidden; box-shadow: 10px 10px 0 #121117; background: #fff; height: 760px; }
+.shot img { width: 100%; display: block; }
+.quote { position: absolute; left: 880px; top: 560px; width: 400px; background: #fff; border: 3px solid #121117; border-radius: 20px; box-shadow: 8px 8px 0 #121117; padding: 22px 24px; }
+.quote small { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; background: #c2e5b2; border: 2px solid #121117; border-radius: 999px; padding: 4px 12px; }
+.quote p { font-size: 19px; color: #121117; margin-top: 14px; line-height: 1.4; max-width: none; }
+.quote a { color: #6d55ec; font-weight: 700; text-decoration: none; }
+.tag { position: absolute; left: 80px; bottom: 54px; background: #e9ff8c; border: 3px solid #121117; border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: 26px; box-shadow: 6px 6px 0 #121117; }
+</style></head>
+<body>
+<div class="left">
+  <div class="brand"><img src="../../extension/icons/icon128.png" alt=""><span>SSJ YouTube Transcript</span></div>
+  <h1>Every word of<br><em>any video</em></h1>
+  <p>Full YouTube transcripts of any length, from one video or two hundred. Quotes with timestamp links, ready for your draft.</p>
+  <div class="chips" style="display:none">
+    <span class="chip"><i style="background:#e7e2ff"></i>Side panel</span>
+    <span class="chip"><i style="background:#c2e5b2"></i>Batches</span>
+    <span class="chip"><i style="background:#e9ff8c"></i>Quotes</span>
+    <span class="chip"><i style="background:#fff"></i>MD, TXT, SRT</span>
+  </div>
+</div>
+<div class="shot"><img src="../side-panel.png" alt=""></div>
+<div class="quote"><small>Quote copied</small><p>"we cut it down to three plans and named each one after the customer it serves" (Growth Lab, <a>"Pricing Webinar: How We Doubled Revenue", 0:42</a>)</p></div>
+<div class="tag">Chrome extension + Claude connector</div>
+</body></html>

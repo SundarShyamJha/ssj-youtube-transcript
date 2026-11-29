@@ -1,0 +1,95 @@
+/* SSJ YouTube Transcript: the full page, in Sundar Shyam Jha's brand. */
+body { min-height: 100vh; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; height: 72px; padding: 0 32px; background: var(--paper); border-bottom: var(--border); }
+.mark-img { width: 38px; height: 38px; border-radius: 10px; display: block; flex: none; }
+.top .brand-name { font-size: 22px; white-space: nowrap; }
+.nav { display: flex; gap: 6px; margin-left: auto; }
+.nav [role=tab] { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border: 2px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.nav [role=tab] svg { width: 16px; height: 16px; }
+.nav [role=tab]:hover { border-color: var(--ink); background: var(--white); }
+.nav [role=tab][aria-selected="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+.main { padding: 40px 44px 80px; max-width: 1280px; margin: 0 auto; }
+.pad { padding: 24px; }
+.page-title { font-size: 54px; margin-bottom: 10px; }
+.lead { font-size: 17px; color: var(--muted); margin: 18px 0 26px; max-width: 520px; }
+.small-lead { font-size: 15px; margin: 0 0 22px; }
+.sec-title { font-size: 26px; margin: 0 0 14px; }
+.mini-title { font-size: 20px; margin: 26px 0 10px; }
+
+/* ---------- Start ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 44px; align-items: start; }
+.hero { font-size: 70px; line-height: 0.95; max-width: 12ch; text-wrap: balance; }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.facts li { display: flex; gap: 14px; align-items: flex-start; }
+.facts b { display: block; font-size: 16px; }
+.facts span { color: var(--muted); font-size: 14px; }
+.start-card { padding: 26px; display: grid; gap: 10px; }
+.start-card .label { margin: 0; }
+.paste-row { display: flex; gap: 8px; }
+.paste-row .field { min-width: 0; }
+#read-status:empty { display: none; }
+.reading { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; padding: 12px; background: var(--paper); border: var(--border); border-radius: var(--radius-sm); }
+#recent { display: grid; gap: 8px; }
+.recent-row { display: flex; gap: 10px; align-items: center; text-decoration: none; padding: 6px; border-radius: 10px; }
+.recent-row:hover { background: var(--lavender); }
+.recent-row .thumb { width: 84px; }
+.recent-names { display: grid; min-width: 0; }
+.recent-names b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-names small { font-size: 12px; color: var(--muted); }
+
+/* ---------- Reading a transcript ---------- */
+.doc-bar { margin: -18px 0 12px; }
+.back { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px 8px; border-radius: 8px; margin-left: -8px; }
+.back:hover { background: var(--white); }
+.back svg { width: 16px; height: 16px; }
+.doc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; align-items: start; }
+.doc { max-width: 780px; }
+.doc .tv-title { font-size: 44px; line-height: 1; }
+.doc .tv-meta { font-size: 14px; }
+.doc .tv-langrow { display: none; }
+.doc .tv-chapters { display: none; }
+.doc .tv-searchrow { position: sticky; top: 72px; z-index: 15; background: var(--paper); padding: 10px 0; margin: -10px 0; }
+.doc .para { grid-template-columns: 64px minmax(0, 1fr); padding: 10px 10px; scroll-margin-top: 140px; }
+.doc.no-ts .para { grid-template-columns: minmax(0, 1fr); }
+.doc .p-text { font-size: 16.5px; line-height: 1.7; }
+.doc .p-time { font-size: 13.5px; padding-top: 3px; }
+.doc .tv-chap { font-size: 15px; margin-top: 22px; }
+.doc-side { position: sticky; top: 92px; display: grid; gap: 14px; max-height: calc(100vh - 110px); overflow: auto; padding: 2px 8px 8px 2px; }
+.side-card { padding: 16px; box-shadow: var(--shadow-sm); display: grid; gap: 10px; }
+.side-card h2 { font-size: 20px; }
+.side-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--ink); display: block; }
+.facts-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: 12.5px; }
+.facts-list dt { font-weight: 800; }
+.facts-list dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.side-acts { display: flex; gap: 8px; }
+.side-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.side-chapters button { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; width: 100%; border: 0; background: none; text-align: left; padding: 6px 6px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+.side-chapters button:hover { background: var(--lavender); }
+.side-chapters b { color: var(--purple); font-variant-numeric: tabular-nums; }
+.tip { background: var(--lavender); font-size: 13px; }
+.tip span { color: var(--muted); line-height: 1.5; }
+
+/* ---------- Batch, Library, Settings ---------- */
+.batch-grid { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.batch-grid .sec-title { margin-top: 70px; }
+.lib-wide { max-width: 900px; }
+.lib-wide .lib-row .thumb { width: 110px; }
+.lib-wide .lib-title { font-size: 14.5px; }
+.settings-grid { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 18px; }
+.checks { display: grid; gap: 12px; }
+.checks .check { font-size: 14px; font-weight: 600; }
+.about { display: grid; gap: 12px; }
+.about h2 { font-size: 26px; }
+.about p { margin: 0; }
+.about-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; line-height: 1.5; }
+
+@media (max-width: 1040px) {
+  .intro, .doc-grid, .batch-grid, .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  .doc-side { position: static; max-height: none; }
+  .batch-grid .sec-title { margin-top: 10px; }
+  .hero { font-size: 54px; }
+  .top { padding: 0 18px; gap: 12px; }
+  .top .brand-name { display: none; }
+  .main { padding: 30px 20px 60px; }
+}

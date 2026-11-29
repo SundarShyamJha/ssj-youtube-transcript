@@ -1,0 +1,33 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Video link
+      placeholder: "https://www.youtube.com/watch?v=..."
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options:
+        - Chrome extension
+        - Claude connector
+        - Both together
+        - With SSJ Serp Checker
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Extension version (chrome://extensions), connector version, Chrome version, operating system
+      placeholder: "Extension 1.0.0, connector 1.0.0, Chrome 142, Windows 11"

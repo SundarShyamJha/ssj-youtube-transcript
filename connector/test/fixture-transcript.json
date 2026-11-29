@@ -1,0 +1,90 @@
+{
+ "status": "ok",
+ "video": {
+  "id": "x",
+  "title": "x",
+  "channel": "x",
+  "lengthSeconds": 60
+ },
+ "track": {
+  "lang": "en",
+  "name": "English",
+  "auto": false,
+  "translatedTo": null,
+  "note": null
+ },
+ "tracks": [
+  {
+   "lang": "en",
+   "name": "English",
+   "auto": false,
+   "translatable": true
+  }
+ ],
+ "translations": [],
+ "chapters": [],
+ "segments": [
+  {
+   "start": 0,
+   "dur": 5,
+   "text": "direct line 0"
+  },
+  {
+   "start": 5,
+   "dur": 5,
+   "text": "direct line 1"
+  },
+  {
+   "start": 10,
+   "dur": 5,
+   "text": "direct line 2"
+  },
+  {
+   "start": 15,
+   "dur": 5,
+   "text": "direct line 3"
+  },
+  {
+   "start": 20,
+   "dur": 5,
+   "text": "direct line 4"
+  },
+  {
+   "start": 25,
+   "dur": 5,
+   "text": "direct line 5"
+  },
+  {
+   "start": 30,
+   "dur": 5,
+   "text": "direct line 6"
+  },
+  {
+   "start": 35,
+   "dur": 5,
+   "text": "direct line 7"
+  },
+  {
+   "start": 40,
+   "dur": 5,
+   "text": "direct line 8"
+  },
+  {
+   "start": 45,
+   "dur": 5,
+   "text": "direct line 9"
+  },
+  {
+   "start": 50,
+   "dur": 5,
+   "text": "direct line 10"
+  },
+  {
+   "start": 55,
+   "dur": 5,
+   "text": "direct line 11"
+  }
+ ],
+ "source": "direct",
+ "fetchedAt": 1764460800000
+}

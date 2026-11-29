@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "ssj-youtube-transcript",
+  "display_name": "SSJ YouTube Transcript",
+  "version": "1.0.0",
+  "description": "Full YouTube transcripts for Claude: one video or 50 at once, any length, with timestamped quotes, chapters, playlists, channels, search and comments.",
+  "long_description": "SSJ YouTube Transcript by Sundar Shyam Jha. Paste YouTube links and Claude reads every word: one video or up to 50 at once (playlists too), 1.5-hour webinars included, in parts so nothing is cut. Find exactly where something was said and get a ready quote with a link to that second. Also: video details and chapters, caption languages and YouTube translation, YouTube search for any country, a channel's latest or most popular videos, playlists and top comments. Saves transcripts as Markdown, text or subtitle files on request. It reads YouTube directly from your computer; when YouTube blocks that, the free SSJ YouTube Transcript Chrome extension takes over and reads YouTube inside your own Chrome. No API key, no sign-in, no paid services. Open source: github.com/SundarShyamJha/ssj-youtube-transcript",
+  "author": { "name": "Sundar Shyam Jha", "url": "https://github.com/SundarShyamJha" },
+  "repository": { "type": "git", "url": "https://github.com/SundarShyamJha/ssj-youtube-transcript" },
+  "homepage": "https://github.com/SundarShyamJha/ssj-youtube-transcript",
+  "support": "https://github.com/SundarShyamJha/ssj-youtube-transcript/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "captions", "subtitles", "webinar", "quotes", "playlist", "research", "content"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/index.js"] }
+  },
+  "tools": [
+    { "name": "get_transcript", "description": "Full transcript of one video, any length, in parts if long" },
+    { "name": "get_transcripts", "description": "Transcripts for up to 50 videos or playlists at once" },
+    { "name": "get_job_results", "description": "The rest of a batch the extension is still reading" },
+    { "name": "find_in_transcripts", "description": "Where something is said, with timestamped quotes and links" },
+    { "name": "get_video_info", "description": "Details, chapters, tags and description of a video" },
+    { "name": "list_transcript_languages", "description": "Caption languages and YouTube translations" },
+    { "name": "search_youtube", "description": "YouTube search results in ranking order, any country" },
+    { "name": "get_playlist_videos", "description": "Every video in a playlist" },
+    { "name": "get_channel_videos", "description": "A channel's latest, popular or oldest videos" },
+    { "name": "get_comments", "description": "Top or newest comments on a video" },
+    { "name": "extension_status", "description": "Whether the Chrome extension is linked" },
+    { "name": "get_reader_script", "description": "Last-resort page reader for Claude's browser" }
+  ],
+  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "node": ">=18.0.0" } }
+}

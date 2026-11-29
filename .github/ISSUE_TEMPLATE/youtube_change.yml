@@ -1,0 +1,31 @@
+name: YouTube change
+description: Transcripts, lists or comments stopped working, probably because YouTube changed its pages
+labels: [youtube-change]
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What stopped working
+      multiple: true
+      options:
+        - Transcripts
+        - Translations
+        - Chapters
+        - Playlists
+        - Channel videos
+        - Search results
+        - Comments
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Link
+      placeholder: "https://www.youtube.com/watch?v=..."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you see
+      description: The message the extension or Claude shows. Does YouTube itself show captions or a "Show transcript" button for this video?

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSJ YouTube Transcript</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="views.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="sp-top">
+    <div class="brand"><img class="mark-img" src="icons/icon48.png" alt=""><span class="brand-name">SSJ Transcript</span></div>
+    <div class="sp-top-right">
+      <span class="status" id="status"><span class="dot"></span><span class="status-text">Standalone</span></span>
+      <button class="icon-btn" id="expand" title="Open the full page" aria-label="Open the full page"><span data-icon="expand"></span></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" data-view="video" aria-selected="true"><span data-icon="play"></span>This video</button>
+    <button role="tab" data-view="batch" aria-selected="false"><span data-icon="layers"></span>Batch<b class="badge" id="batch-badge" hidden></b></button>
+    <button role="tab" data-view="library" aria-selected="false"><span data-icon="book"></span>Library</button>
+  </nav>
+
+  <!-- This video -->
+  <section id="video-view" class="view">
+    <div id="video-empty" class="sp-pad" hidden>
+      <div class="hero card">
+        <div class="tile lav"><span data-icon="play"></span></div>
+        <h1 class="display">Open any YouTube video</h1>
+        <p class="muted">Its full transcript shows up here, with chapters, search, quotes and timestamp links. Click a time to play from there.</p>
+      </div>
+      <div class="form paste">
+        <div>
+          <label class="label" for="paste-link">Or paste one link</label>
+          <div class="paste-row">
+            <input class="field" id="paste-link" type="url" placeholder="https://youtu.be/..." autocomplete="off">
+            <button class="btn btn-primary" id="paste-go" type="button">Read</button>
+          </div>
+          <div class="hint">For many links or a playlist, use Batch.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="video-card" class="sp-pad" hidden>
+      <div class="vcard">
+        <img class="thumb" id="v-thumb" alt="">
+        <div class="vcard-names">
+          <b id="v-title"></b>
+          <small class="muted" id="v-sub"></small>
+        </div>
+      </div>
+      <div class="reading" id="reading" hidden><span class="spin"></span><span id="reading-text">Reading the transcript…</span></div>
+      <button class="btn btn-primary btn-block" id="read-btn" type="button" hidden><span data-icon="text"></span>Get transcript</button>
+      <div id="video-error"></div>
+    </div>
+
+    <div id="pasted-bar" class="sp-bar" hidden>
+      <button class="back" id="pasted-back" type="button"><span data-icon="back"></span>Back</button>
+      <span class="small muted" id="pasted-note"></span>
+    </div>
+    <div id="tv" class="sp-pad"></div>
+  </section>
+
+  <!-- Batch -->
+  <section id="batch-view" class="view sp-pad" hidden>
+    <div id="batch-form"></div>
+    <h2 class="display sec-title">Batches</h2>
+    <div id="jobs"></div>
+  </section>
+
+  <!-- Library -->
+  <section id="library-view" class="view sp-pad" hidden>
+    <div id="library"></div>
+  </section>
+
+  <script src="shared/links.js"></script>
+  <script src="shared/format.js"></script>
+  <script src="shared/zip.js"></script>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

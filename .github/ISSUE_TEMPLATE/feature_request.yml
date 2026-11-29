@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea to make SSJ YouTube Transcript better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would like it to do, and what you would use it for.
+    validations:
+      required: true

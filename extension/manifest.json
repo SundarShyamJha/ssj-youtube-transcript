@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "SSJ YouTube Transcript",
+  "short_name": "SSJ Transcript",
+  "version": "1.0.0",
+  "description": "Full YouTube transcripts in a side panel: any length, batches of links and playlists, quotes with timestamp links, Markdown, text or SRT downloads.",
+  "author": "Sundar Shyam Jha",
+  "homepage_url": "https://github.com/SundarShyamJha/ssj-youtube-transcript",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq6qkpRnk40QkbJfi/9RTy2rfcxXg5NfGQ0N8U60l15OPrvMD4P0Zo5eJK6Z/H5TJvXkIJzNhAxuKvBPWx6JKEj+txFHnzSFZkmaeErgBkwU7/mjuPSdNU4Iwz8cF9Am5PSjfOa1XSsIjCIIODH14W5LFs1/Bt9YETKVJyHVjvENECHv+0HRzoRGxXnVpvp1ALANl4sdtC1JjNOs5qu2hg36TdqVEHicMaMGA8a4nKoXqrTZ6a16HhJ0Q6pau9EOpZRTDGpF8QSM94R7Z/PIEyNIiaKXnDfStCwr1asJbxOfxA8O5wwq73XxEWaFc0ozo9VJL1gx+aLMSkfk7PhblawIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SSJ YouTube Transcript: open the side panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "unlimitedStorage",
+    "scripting",
+    "sidePanel",
+    "downloads",
+    "offscreen",
+    "alarms",
+    "notifications",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Open SSJ YouTube Transcript"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon32.png"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ]
+}

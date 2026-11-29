@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSJ YouTube Transcript</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="views.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#read" id="home"><img class="mark-img" src="icons/icon48.png" alt=""><span class="brand-name">SSJ YouTube Transcript</span></a>
+    <nav class="nav" role="tablist" aria-label="Views">
+      <a role="tab" href="#read" data-view="read"><span data-icon="text"></span>Reader</a>
+      <a role="tab" href="#batch" data-view="batch"><span data-icon="layers"></span>Batch</a>
+      <a role="tab" href="#library" data-view="library"><span data-icon="book"></span>Library</a>
+      <a role="tab" href="#settings" data-view="settings"><span data-icon="gear"></span>Settings</a>
+    </nav>
+    <span class="status" id="status"><span class="dot"></span><span class="status-text">Standalone</span></span>
+  </header>
+
+  <main class="main">
+    <!-- Reader -->
+    <section id="read-view" class="view" hidden>
+      <div id="read-start" hidden>
+        <div class="intro">
+          <div>
+            <h1 class="display hero">Every word of any YouTube video</h1>
+            <p class="lead">Full transcripts of any length, from one video or two hundred. Search them, copy quotes with timestamp links, and save them as Markdown, text or subtitles.</p>
+            <ul class="facts">
+              <li><span class="tile lav" data-icon="clock"></span><div><b>End to end</b><span>Two-hour webinars come through complete, in readable paragraphs with chapter headings.</span></div></li>
+              <li><span class="tile green" data-icon="quote"></span><div><b>Quotes ready for your draft</b><span>Select any words and copy them with the speaker's channel, the video title and a link to that second.</span></div></li>
+              <li><span class="tile lime" data-icon="sparkle"></span><div><b>Works with Claude</b><span>With the SSJ YouTube Transcript connector, Claude reads videos for you, and SSJ Serp Checker sends ranking videos here in one click.</span></div></li>
+            </ul>
+          </div>
+          <div class="card start-card">
+            <label class="label" for="read-link">Read one video</label>
+            <div class="paste-row">
+              <input class="field" id="read-link" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+              <button class="btn btn-primary" id="read-go" type="button">Read</button>
+            </div>
+            <div class="hint">It opens in a muted background tab and closes when done. Tip: on any YouTube video, click the extension icon for the side panel.</div>
+            <div id="read-status"></div>
+            <h2 class="display mini-title">Recently saved</h2>
+            <div id="recent"></div>
+          </div>
+        </div>
+      </div>
+      <div id="read-doc" hidden>
+        <div class="doc-bar">
+          <button class="back" id="doc-back" type="button"><span data-icon="back"></span>All transcripts</button>
+        </div>
+        <div class="doc-grid">
+          <article id="doc" class="doc"></article>
+          <aside class="doc-side" id="doc-side"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batch -->
+    <section id="batch-view" class="view" hidden>
+      <div class="batch-grid">
+        <div>
+          <h1 class="display page-title">Batch</h1>
+          <p class="lead small-lead">Paste links or a playlist. Three videos are read at a time in muted background tabs (change it in Settings).</p>
+          <div class="card pad" id="batch-form"></div>
+        </div>
+        <div>
+          <h2 class="display sec-title">Batches</h2>
+          <div id="jobs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section id="library-view" class="view" hidden>
+      <h1 class="display page-title">Library</h1>
+      <p class="lead small-lead">Every transcript you read is kept here, on this computer only.</p>
+      <div id="library" class="lib-wide"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings-view" class="view" hidden>
+      <h1 class="display page-title">Settings</h1>
+      <div class="settings-grid">
+        <form class="card pad form" id="settings-form" autocomplete="off">
+          <div>
+            <span class="label">Videos read at the same time in a batch</span>
+            <div class="seg" id="s-concurrency">
+              <label><input type="radio" name="concurrency" value="1"><span>1</span></label>
+              <label><input type="radio" name="concurrency" value="2"><span>2</span></label>
+              <label><input type="radio" name="concurrency" value="3"><span>3</span></label>
+              <label><input type="radio" name="concurrency" value="4"><span>4</span></label>
+            </div>
+            <div class="hint">Each one is a muted background tab that closes when its video is done. Fewer is gentler on a slow computer.</div>
+          </div>
+          <div>
+            <span class="label">Download format</span>
+            <div class="seg">
+              <label><input type="radio" name="format" value="md"><span>Markdown</span></label>
+              <label><input type="radio" name="format" value="txt"><span>Text</span></label>
+              <label><input type="radio" name="format" value="srt"><span>SRT</span></label>
+            </div>
+            <div class="hint">Used by the one-click download buttons in Batch and Library. The reader's Download menu always offers all three.</div>
+          </div>
+          <div class="row2">
+            <div>
+              <label class="label" for="s-language">Language for new videos</label>
+              <select class="field" id="s-language" name="language"></select>
+            </div>
+            <div>
+              <label class="label" for="s-translate">Translate new videos</label>
+              <select class="field" id="s-translate" name="translateTo"></select>
+            </div>
+          </div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="timestamps"><span>Timestamps in copies and downloads</span></label>
+            <label class="check"><input type="checkbox" name="autoRead"><span>Read the transcript as soon as a video opens (side panel)</span></label>
+            <label class="check"><input type="checkbox" name="showTabs"><span>Show the reading tabs instead of tucking them into a collapsed group</span></label>
+          </div>
+          <div class="hint" id="s-saved">Changes are saved as you make them.</div>
+        </form>
+        <div class="card pad about">
+          <h2 class="display">How it connects</h2>
+          <p class="small" id="a-link"></p>
+          <ul class="small about-list">
+            <li><b>Claude:</b> add the SSJ YouTube Transcript connector to Claude Desktop. Claude can then read videos through this extension, and this extension asks the connector for help when a video will not read in the browser.</li>
+            <li><b>SSJ Serp Checker:</b> its Videos section has a Transcripts button that sends every ranking video here as a batch.</li>
+            <li><b>Your data:</b> transcripts stay in this browser. Nothing is sent anywhere except YouTube itself and, if you add it, the connector on this computer.</li>
+          </ul>
+          <p class="small muted" id="a-meta"></p>
+          <p class="small"><a class="link" href="https://github.com/SundarShyamJha/ssj-youtube-transcript" target="_blank" rel="noopener">Guide and updates on GitHub</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared/links.js"></script>
+  <script src="shared/format.js"></script>
+  <script src="shared/zip.js"></script>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

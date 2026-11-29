@@ -1,0 +1,54 @@
+/* SSJ YouTube Transcript: side panel layout. */
+
+body { font-size: 14px; min-width: 300px; }
+html, body { overflow-x: hidden; }
+.sp-pad { padding: 14px 14px 0; }
+
+.sp-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--paper); border-bottom: var(--border); }
+.mark-img { width: 30px; height: 30px; border-radius: 8px; display: block; flex: none; }
+.sp-top .brand { gap: 9px; min-width: 0; }
+.sp-top .brand-name { font-size: 19px; white-space: nowrap; }
+.sp-top-right { display: flex; align-items: center; gap: 8px; }
+.sp-top .status { height: 28px; padding: 0 10px; font-size: 11.5px; gap: 6px; }
+.icon-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; border: var(--border); border-radius: 10px; background: var(--white); cursor: pointer; padding: 0; }
+.icon-btn:hover { background: var(--lavender); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+.tabs { position: sticky; top: 53px; z-index: 19; display: flex; gap: 4px; padding: 8px 10px; background: var(--paper); border-bottom: var(--border); }
+.tabs [role=tab] { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; border: 1.5px solid transparent; border-radius: 999px; background: none; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 0 8px; }
+.tabs [role=tab] svg { width: 15px; height: 15px; }
+.tabs [role=tab]:hover { background: var(--white); border-color: var(--ink); }
+.tabs [role=tab][aria-selected="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.badge { min-width: 18px; height: 18px; display: inline-grid; place-items: center; padding: 0 5px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 10.5px; font-weight: 800; border: 1.5px solid var(--ink); }
+
+.hero { display: grid; gap: 10px; padding: 18px; }
+.hero h1 { font-size: 30px; }
+.hero p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.paste { margin-top: 16px; }
+.paste-row { display: flex; gap: 8px; }
+.paste-row .field { min-width: 0; }
+
+.vcard { display: flex; gap: 10px; align-items: center; background: var(--white); border: var(--border); border-radius: var(--radius-sm); padding: 8px; }
+.vcard .thumb { width: 104px; }
+.vcard-names { display: grid; min-width: 0; gap: 2px; }
+.vcard-names b { font-size: 13.5px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.vcard-names small { font-size: 12px; }
+#video-card { display: grid; gap: 12px; }
+#video-card[hidden] { display: none; }
+.reading { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; padding: 12px; background: var(--white); border: var(--border); border-radius: var(--radius-sm); }
+#read-btn { height: 46px; }
+
+.sp-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 0; }
+.back { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; font-weight: 700; font-size: 13px; cursor: pointer; padding: 6px; border-radius: 8px; }
+.back:hover { background: var(--white); }
+.back svg { width: 16px; height: 16px; }
+
+.sec-title { font-size: 19px; margin: 22px 0 10px; }
+#jobs { padding-bottom: 30px; }
+
+/* The reader in a narrow panel */
+#tv .tv-title { font-size: 22px; }
+#tv .tv-searchrow { position: sticky; top: 104px; z-index: 15; background: var(--paper); padding: 6px 0; margin: -6px 0; }
+#tv .para { grid-template-columns: 44px minmax(0, 1fr); }
+#tv.no-ts .para { grid-template-columns: minmax(0, 1fr); }
+#tv .p-text { font-size: 14px; }

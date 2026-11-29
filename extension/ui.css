@@ -1,0 +1,122 @@
+/* SSJ YouTube Transcript: shared styles for the side panel and the full page (same look as SSJ Serp Checker).
+   Sundar Shyam Jha's brand: warm paper, ink outlines with a hard offset shadow,
+   Anton display type, Inter text, purple, lavender, green and lime accents. */
+
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --paper: #f4f2ec;
+  --white: #ffffff;
+  --ink: #121117;
+  --text: #121117;
+  --muted: #5b5a63;
+  --faint: #8d8c94;
+  --purple: #6d55ec;
+  --lavender: #e7e2ff;
+  --green: #c2e5b2;
+  --lime: #e9ff8c;
+  --soft-line: #e4e1d8;
+  --border: 2px solid var(--ink);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--text); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.95; }
+
+/* ---------- Brand ---------- */
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.mark { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--lavender); display: grid; place-items: center; font-family: var(--display); font-size: 19px; letter-spacing: 0.02em; flex: none; }
+.brand-name { font-family: var(--display); font-size: 24px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; }
+
+/* ---------- Status pill ---------- */
+.status { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: var(--border); border-radius: 999px; background: var(--white); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
+.status.on { background: var(--green); }
+.status.on .dot { background: var(--ink); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 18px; border-radius: 999px; border: var(--border);
+  background: var(--white); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.12s;
+}
+.btn:hover { background: var(--lavender); }
+.btn:active { transform: translate(2px, 2px); }
+.btn-primary { background: var(--ink); color: var(--white); }
+.btn-primary:hover { background: var(--ink); box-shadow: 3px 3px 0 var(--purple); transform: translate(-1px, -1px); }
+.btn-primary:active { box-shadow: none; transform: translate(2px, 2px); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-ghost:hover { background: var(--white); border-color: var(--ink); }
+.btn-sm { height: 34px; padding: 0 14px; font-size: 13px; }
+.btn-block { width: 100%; height: 50px; font-size: 16px; }
+.btn[disabled] { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Form ---------- */
+.form { display: grid; gap: 18px; }
+.label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+.field { width: 100%; border: var(--border); background: var(--white); border-radius: var(--radius-sm); padding: 11px 14px; font-size: 14px; }
+.field::placeholder { color: var(--faint); }
+.field:focus { outline: none; box-shadow: var(--shadow-sm); }
+textarea.field { resize: vertical; min-height: 96px; line-height: 1.55; }
+select.field { appearance: none; padding-right: 36px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23121117' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; background-size: 12px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.seg { display: flex; border: var(--border); border-radius: 999px; padding: 3px; background: var(--white); gap: 3px; }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; text-align: center; padding: 7px 8px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.12s, color 0.12s; }
+.seg span:hover { background: var(--lavender); }
+.seg input:checked + span { background: var(--ink); color: var(--white); }
+.seg input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 1px; }
+
+.toggles { display: flex; flex-wrap: wrap; gap: 7px; }
+.toggle { position: relative; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle span { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 13px 0 10px; border: var(--border); border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; cursor: pointer; background: var(--white); transition: background 0.12s, box-shadow 0.1s, transform 0.1s; }
+.toggle span svg { width: 18px; height: 18px; flex: none; }
+.toggle span:hover { background: var(--lavender); }
+.toggle input:checked + span { background: var(--lavender); box-shadow: var(--shadow-sm); transform: translate(-1px, -1px); }
+.toggle input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 2px; }
+.error { font-size: 13px; font-weight: 600; background: var(--lime); border: var(--border); border-radius: var(--radius-sm); padding: 10px 14px; }
+
+/* ---------- Cards and bits ---------- */
+.card { background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.tile { width: 46px; height: 46px; border: var(--border); border-radius: 12px; display: grid; place-items: center; flex: none; }
+.tile svg { width: 22px; height: 22px; }
+.tile.lav { background: var(--lavender); }
+.tile.green { background: var(--green); }
+.tile.lime { background: var(--lime); }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: 13px; }
+.link { color: var(--purple); font-weight: 700; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(10px); background: var(--ink); color: var(--white); padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.18s; z-index: 50; display: flex; align-items: center; gap: 9px; }
+.toast::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.progress { height: 14px; border: var(--border); border-radius: 999px; background: var(--white); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--purple); transition: width 0.3s; }

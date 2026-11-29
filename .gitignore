@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.mcpb
+test/e2e/*.pem
+test/e2e/shots/

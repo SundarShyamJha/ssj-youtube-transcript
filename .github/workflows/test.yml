@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Shared code is in sync
+        run: |
+          node scripts/sync-shared.js
+          git diff --exit-code
+      - name: Install jsdom for the page reader tests
+        run: npm install --no-save jsdom
+      - name: Links, captions, formats, zip, bridge and connector tests
+        run: node connector/test/offline.test.js
+      - name: Page reader tests
+        run: node connector/test/reader.test.js
+      - name: Manifests and scripts parse
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json'));JSON.parse(require('fs').readFileSync('connector/manifest.json'))"
+          for f in extension/*.js; do node --check "$f"; done

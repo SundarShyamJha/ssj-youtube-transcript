@@ -1,0 +1,58 @@
+name: Release
+
+# Publishes a release whenever the version in package.json is new: it tests, builds both
+# downloads and creates the vX.Y.Z release with them. Bump the version, push, done.
+# It can also be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['package.json', '.github/release-notes.md', '.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Work out the version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "$VERSION is already released."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          npm install --no-save jsdom
+          node connector/test/offline.test.js
+          node connector/test/reader.test.js
+      - name: Build the extension zip and the connector bundle
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          npm install -g @anthropic-ai/mcpb
+          node scripts/pack.js
+      - name: Publish the release
+        if: steps.v.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            dist/ssj-youtube-transcript-extension.zip \
+            dist/ssj-youtube-transcript.mcpb \
+            --target "$GITHUB_SHA" \
+            --title "SSJ YouTube Transcript ${TAG#v}" \
+            --notes-file .github/release-notes.md

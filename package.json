@@ -1,0 +1,21 @@
+{
+  "name": "ssj-youtube-transcript",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SSJ YouTube Transcript: a Chrome extension and a Claude connector for full YouTube transcripts, quotes and research.",
+  "author": "Sundar Shyam Jha",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SundarShyamJha/ssj-youtube-transcript.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-shared.js",
+    "test": "node scripts/sync-shared.js && node connector/test/offline.test.js && node connector/test/reader.test.js",
+    "test:e2e": "node test/e2e/run.js",
+    "pack": "node scripts/pack.js"
+  }
+}

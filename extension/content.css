@@ -1,0 +1,17 @@
+/* SSJ YouTube Transcript: the button on YouTube watch pages. Kept to the brand: ink outline, lavender. */
+#ssj-transcript-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 8px; margin: 0 8px 0 0;
+  border: 2px solid #121117; border-radius: 999px; background: #e7e2ff; color: #121117;
+  font: 700 14px/1 "Roboto", "Arial", sans-serif; cursor: pointer; flex: none; align-self: center;
+  box-shadow: 2px 2px 0 #121117; transition: transform 0.1s, box-shadow 0.1s;
+}
+#ssj-transcript-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #121117; }
+#ssj-transcript-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+#ssj-transcript-btn img { width: 20px; height: 20px; border-radius: 5px; display: block; }
+#ssj-transcript-btn.floating { position: fixed; right: 20px; bottom: 20px; z-index: 2200; }
+#ssj-transcript-hint {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(8px); z-index: 2300;
+  background: #121117; color: #fff; padding: 11px 18px; border-radius: 999px; font: 600 14px/1.3 "Roboto", Arial, sans-serif;
+  opacity: 0; pointer-events: none; transition: all 0.18s;
+}
+#ssj-transcript-hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
