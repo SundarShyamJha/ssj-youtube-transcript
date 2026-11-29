@@ -28,7 +28,7 @@ const C = require('./shared/captions');
 
 const SERVER_NAME = 'ssj-youtube-transcript';
 const SERVER_TITLE = 'SSJ YouTube Transcript';
-const SERVER_VERSION = '1.0.0';
+const SERVER_VERSION = '1.0.1';
 const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const WAIT_MS = Number(process.env.SSJ_WAIT_MS) || 50000;
 const PART_CHARS = Number(process.env.SSJ_PART_CHARS) || 40000;
@@ -883,7 +883,10 @@ function handleLine(line) {
   }
 }
 
-if (require.main === module) {
+// Always start listening, however the host starts this file: Claude Desktop may load it through
+// its own launcher, where require.main is not this module (1.0.0 waited for that and never answered).
+// Only code that loads it as a library on purpose sets SSJ_AS_LIBRARY=1.
+if (process.env.SSJ_AS_LIBRARY !== '1') {
   const rl = readline.createInterface({ input: process.stdin, terminal: false });
   rl.on('line', handleLine);
   rl.on('close', () => {

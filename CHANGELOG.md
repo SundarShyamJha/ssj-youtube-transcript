@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (30 November 2026)
+
+**Fixed**
+
+- Claude Desktop could not start the connector ("didn't respond within 2 minutes"). The connector only listened when run directly as `node index.js`, and Claude Desktop starts it through its own launcher. It now listens however it is started. The Chrome extension is unchanged (still 1.0.0); only the connector needs reinstalling.
+
 ## 1.0.0 (30 November 2026)
 
 First release of SSJ YouTube Transcript, which replaces the earlier "Sundar YouTube Transcript" connector.

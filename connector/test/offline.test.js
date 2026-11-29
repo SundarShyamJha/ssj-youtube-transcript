@@ -333,6 +333,29 @@ t('initialize and the tool list', async () => {
     c.close();
   }
 });
+t('answers when a host starts it through its own launcher (not as the main module)', async () => {
+  const wrapper = path.join(os.tmpdir(), `ssj-launcher-${process.pid}.js`);
+  fs.writeFileSync(wrapper, `require(${JSON.stringify(path.join(__dirname, '..', 'server', 'index.js'))});`);
+  const out = await new Promise((resolve) => {
+    const child = spawn(process.execPath, [wrapper], { stdio: ['pipe', 'pipe', 'ignore'], env: Object.assign({}, process.env, { SSJ_NO_BRIDGE: '1' }) });
+    let buf = '';
+    const timer = setTimeout(() => {
+      child.kill();
+      resolve(buf);
+    }, 5000);
+    child.stdout.on('data', (d) => {
+      buf += d;
+      if (buf.includes('\n')) {
+        clearTimeout(timer);
+        child.kill();
+        resolve(buf);
+      }
+    });
+    child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'host', version: '1' } } })}\n`);
+  });
+  fs.unlinkSync(wrapper);
+  assert.ok(out.includes('"serverInfo"'), `no answer: ${out}`);
+});
 t('bad links and missing extension give clear, helpful errors', async () => {
   const c = connector({ SSJ_NO_BRIDGE: '1', SSJ_NO_DIRECT: '1' });
   try {
