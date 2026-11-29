@@ -19,7 +19,7 @@ The page reader tests use jsdom, a test-only tool: `npm install --no-save jsdom`
 
 ## Releasing
 
-Bump the version in `connector/manifest.json`, `connector/server/index.js` (`SERVER_VERSION`), `extension/manifest.json`, `package.json` and `CHANGELOG.md`, update `.github/release-notes.md`, and push to `main`. The Release workflow sees the new version, tests, builds both downloads and publishes the release.
+Bump the version, the same number everywhere, in `package.json`, `connector/manifest.json`, `connector/server/index.js` (`SERVER_VERSION`), `extension/manifest.json` and `shared/yt-reader.js` (`VERSION`, then `npm run sync`), add it to `CHANGELOG.md`, update `.github/release-notes.md`, and push to `main`. The Release workflow sees the new version, tests, builds both downloads and publishes the release.
 
 ## Ground rules
 

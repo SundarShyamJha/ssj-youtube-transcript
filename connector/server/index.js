@@ -28,7 +28,7 @@ const C = require('./shared/captions');
 
 const SERVER_NAME = 'ssj-youtube-transcript';
 const SERVER_TITLE = 'SSJ YouTube Transcript';
-const SERVER_VERSION = '1.0.1';
+const SERVER_VERSION = '1.0.2';
 const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const WAIT_MS = Number(process.env.SSJ_WAIT_MS) || 50000;
 const PART_CHARS = Number(process.env.SSJ_PART_CHARS) || 40000;

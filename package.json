@@ -1,6 +1,6 @@
 {
   "name": "ssj-youtube-transcript",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "SSJ YouTube Transcript: a Chrome extension and a Claude connector for full YouTube transcripts, quotes and research.",
   "author": "Sundar Shyam Jha",

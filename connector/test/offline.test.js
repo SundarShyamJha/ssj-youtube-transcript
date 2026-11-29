@@ -197,6 +197,13 @@ function req(port, method, p, body, headers) {
     r.end();
   });
 }
+t('extension, connector, reader and package share one version', () => {
+  const v = require('../../package.json').version;
+  assert.strictEqual(require('../manifest.json').version, v, 'connector/manifest.json');
+  assert.strictEqual(require('../../extension/manifest.json').version, v, 'extension/manifest.json');
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', 'server', 'index.js'), 'utf8').includes(`SERVER_VERSION = '${v}'`), 'SERVER_VERSION in connector/server/index.js');
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', '..', 'shared', 'yt-reader.js'), 'utf8').includes(`VERSION = '${v}'`), 'VERSION in shared/yt-reader.js');
+});
 t('versions compare as numbers', () => {
   assert.ok(compareVersions('1.10.0', '1.9.9') > 0);
   assert.strictEqual(compareVersions('1.0', '1.0.0'), 0);

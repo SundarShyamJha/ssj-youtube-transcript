@@ -3,7 +3,7 @@
   "manifest_version": "0.3",
   "name": "ssj-youtube-transcript",
   "display_name": "SSJ YouTube Transcript",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Full YouTube transcripts for Claude: one video or 50 at once, any length, with timestamped quotes, chapters, playlists, channels, search and comments.",
   "long_description": "SSJ YouTube Transcript by Sundar Shyam Jha. Paste YouTube links and Claude reads every word: one video or up to 50 at once (playlists too), 1.5-hour webinars included, in parts so nothing is cut. Find exactly where something was said and get a ready quote with a link to that second. Also: video details and chapters, caption languages and YouTube translation, YouTube search for any country, a channel's latest or most popular videos, playlists and top comments. Saves transcripts as Markdown, text or subtitle files on request. It reads YouTube directly from your computer; when YouTube blocks that, the free SSJ YouTube Transcript Chrome extension takes over and reads YouTube inside your own Chrome. No API key, no sign-in, no paid services. Open source: github.com/SundarShyamJha/ssj-youtube-transcript",
   "author": { "name": "Sundar Shyam Jha", "url": "https://github.com/SundarShyamJha" },

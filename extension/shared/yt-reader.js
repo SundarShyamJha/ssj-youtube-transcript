@@ -22,7 +22,7 @@
 (function (root) {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.2';
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const C = () => root.SSJCaptions;
 

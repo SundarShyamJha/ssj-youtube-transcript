@@ -1,4 +1,4 @@
-**SSJ YouTube Transcript 1.0.1** fixes the connector not starting in Claude Desktop ("didn't respond within 2 minutes"). If you installed 1.0.0, install the new `.mcpb` over it; the Chrome extension is unchanged. SSJ YouTube Transcript gives full YouTube transcripts of any length, from one video or two hundred, as a Chrome extension and a Claude connector that work alone or together. See the [changelog](https://github.com/SundarShyamJha/ssj-youtube-transcript/blob/main/CHANGELOG.md).
+**SSJ YouTube Transcript 1.0.2** gives the extension, the connector and the page reader one shared version number. It includes the 1.0.1 fix for the connector not starting in Claude Desktop ("didn't respond within 2 minutes"): if you installed 1.0.0, install the new `.mcpb` over it. SSJ YouTube Transcript gives full YouTube transcripts of any length, from one video or two hundred, as a Chrome extension and a Claude connector that work alone or together. See the [changelog](https://github.com/SundarShyamJha/ssj-youtube-transcript/blob/main/CHANGELOG.md).
 
 ## Downloads
 

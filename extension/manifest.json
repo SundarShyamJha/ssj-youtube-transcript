@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SSJ YouTube Transcript",
   "short_name": "SSJ Transcript",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Full YouTube transcripts in a side panel: any length, batches of links and playlists, quotes with timestamp links, Markdown, text or SRT downloads.",
   "author": "Sundar Shyam Jha",
   "homepage_url": "https://github.com/SundarShyamJha/ssj-youtube-transcript",

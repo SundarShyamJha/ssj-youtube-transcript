@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (30 November 2026)
+
+**Changed**
+
+- The extension, the connector and the page reader now share one version number (1.0.2), so the release, the repo and what Chrome and Claude Desktop show all match. A test now fails if they ever drift apart. No change in behaviour: if 1.0.1 works for you, updating is optional.
+
 ## 1.0.1 (30 November 2026)
 
 **Fixed**
